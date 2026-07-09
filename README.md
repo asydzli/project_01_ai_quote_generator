@@ -1,129 +1,57 @@
 # Project 01 - AI Quote Generator
 
-## Deskripsi
-
-AI Quote Generator adalah aplikasi web sederhana yang dibuat menggunakan **Python**, **Streamlit**, dan **Google Gemini AI**. Aplikasi ini dapat menghasilkan quote inspiratif berdasarkan topik yang dimasukkan oleh pengguna.
-
-Project ini merupakan project pertama dalam e-book **50 Project AI Coding untuk Portofolio Programmer** dan bertujuan memperkenalkan cara mengintegrasikan aplikasi Python dengan Large Language Model (LLM) menggunakan Google Gemini AI.
-
----
-
-## Tujuan Project
-
-- Memahami dasar integrasi Google Gemini AI.
-- Mempelajari penggunaan Streamlit untuk membuat aplikasi web sederhana.
-- Mengenal penggunaan file `.env` untuk menyimpan API Key.
-- Membuat aplikasi AI pertama yang siap dijadikan portofolio.
-
----
+AI Quote Generator adalah aplikasi Streamlit sederhana untuk membuat quote singkat berdasarkan topik dan gaya yang dipilih pengguna. Project ini menggunakan Google Gemini API melalui package `google-genai`.
 
 ## Fitur
 
-- Generate quote menggunakan Google Gemini AI.
-- Input topik sesuai keinginan pengguna.
-- Pilihan kategori quote.
-- Tampilan sederhana dan mudah digunakan.
-- Hasil quote langsung ditampilkan pada halaman aplikasi.
+- Input topik quote
+- Pilihan gaya quote
+- Pilihan bahasa output
+- Validasi input
+- Error handling saat API gagal
+- Output 5 quote singkat
 
----
-
-## Teknologi yang Digunakan
+## Teknologi
 
 - Python 3.13+
 - Streamlit
-- Google GenAI SDK
+- Google Gemini API (`google-genai`)
 - python-dotenv
-
----
-
-## Struktur Folder
-
-```
-project_01_ai_quote_generator/
-│
-├── app.py
-├── README.md
-└── assets/
-```
-
----
+- VS Code
+- Virtual Environment
 
 ## Cara Menjalankan
 
-Pastikan seluruh langkah pada bagian **Persiapan Lingkungan Pengembangan** di e-book telah dilakukan.
-
-Masuk ke folder project.
+1. Buat virtual environment.
 
 ```bash
-cd project_01_ai_quote_generator
+python -m venv venv
 ```
 
-Kemudian jalankan aplikasi.
+2. Aktifkan virtual environment.
+
+```bash
+venv\Scripts\activate
+```
+
+3. Install dependency.
+
+```bash
+pip install -r requirements.txt
+```
+
+4. Buat file `.env` berdasarkan `.env.example`, lalu isi API key Gemini.
+
+```env
+GEMINI_API_KEY=YOUR_API_KEY
+```
+
+5. Jalankan aplikasi.
 
 ```bash
 streamlit run app.py
 ```
 
-Browser akan otomatis membuka aplikasi pada alamat:
+## Catatan
 
-```
-http://localhost:8501
-```
-
----
-
-## Cara Menggunakan
-
-1. Jalankan aplikasi menggunakan Streamlit.
-2. Masukkan topik quote yang diinginkan.
-3. Pilih kategori quote.
-4. Klik tombol **Generate Quote**.
-5. Tunggu beberapa detik hingga AI menghasilkan quote.
-6. Quote akan ditampilkan pada halaman aplikasi.
-
----
-
-## Hasil Akhir
-
-Setelah project berhasil dijalankan, aplikasi mampu menghasilkan quote inspiratif secara otomatis menggunakan Google Gemini AI berdasarkan topik yang dimasukkan oleh pengguna.
-
----
-
-## Skill yang Dipelajari
-
-Melalui project ini Anda akan mempelajari:
-
-- Dasar penggunaan Streamlit.
-- Integrasi Google Gemini AI.
-- Prompt Engineering dasar.
-- Penggunaan Environment Variable (`.env`).
-- Menampilkan hasil AI pada aplikasi web.
-
----
-
-## Challenge
-
-Setelah project selesai, cobalah mengembangkan aplikasi dengan menambahkan fitur berikut.
-
-- Menyalin quote ke clipboard.
-- Download quote dalam format TXT.
-- Download quote dalam format PDF.
-- Riwayat quote yang pernah dibuat.
-- Pilihan model Gemini.
-- Dark Mode.
-
----
-
-## Pembelajaran
-
-Project ini dirancang untuk membantu Anda memahami alur dasar pembuatan aplikasi AI, mulai dari menerima input pengguna, mengirim prompt ke Google Gemini AI, hingga menampilkan hasilnya melalui antarmuka web menggunakan Streamlit.
-
-Konsep yang dipelajari pada project ini akan digunakan kembali pada project-project berikutnya di dalam e-book.
-
----
-
-## Lisensi
-
-Project ini dibuat sebagai materi pembelajaran pada e-book **50 Project AI Coding untuk Portofolio Programmer**.
-
-Silakan gunakan, pelajari, dan kembangkan project ini untuk kebutuhan belajar maupun portofolio pribadi.
+Jangan upload file `.env` ke repository. File tersebut sudah masuk ke `.gitignore`.
